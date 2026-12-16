@@ -1,10 +1,11 @@
 # Reference test image of the library: PHP CLI with GD and Imagick, every
 # backend program (vips, ImageMagick, cwebp, gif2webp, avifenc) and the
 # isolation tools (bubblewrap, prlimit from util-linux), all from the
-# packages of Ubuntu 24.04. CI builds it for linux/amd64 and linux/arm64,
+# packages of Ubuntu 26.04. CI builds it for linux/amd64 and linux/arm64,
 # runs the backends group and the security corpus in it, and scans it with
 # Trivy; it is never published. The Backends jobs of CI install the same
-# packages on the runner, with the PHP versions of setup-php.
+# packages on the Ubuntu 24.04 runner, with the PHP versions of setup-php:
+# CI runs the backend tests against the programs of both releases.
 #
 #   docker build --network host -t sic-reference tests/docker
 #   docker run --rm --network host \
@@ -14,7 +15,7 @@
 #     -e SIC_EXPECTED_BACKENDS=vips,cwebp,gif2webp,avifenc,imagick,gd \
 #     sic-reference php vendor/bin/phpunit --group backends --exclude-group slow
 #
-# Install the Composer dependencies on the host first, for PHP 8.3 (the PHP
+# Install the Composer dependencies on the host first, for PHP 8.5 (the PHP
 # of the image). The group "slow" (highest-effort AVIF of large screenshots
 # and GIFs) takes over an hour: run it on its own with --group slow. The
 # image runs as the unprivileged user "tester" (uid 10001), as a deployment
@@ -49,7 +50,7 @@
 #   date of at most 30 days, after which the scan fails again and the entry
 #   is reviewed.
 # The image only runs tests; the policy for deployments is the operator's.
-FROM mirror.gcr.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+FROM mirror.gcr.io/library/ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
 
 LABEL org.opencontainers.image.title="secure-image-converter reference test image" \
       org.opencontainers.image.description="PHP CLI, libvips, ImageMagick, webp, libavif, bubblewrap and util-linux for the tests of mfonte/secure-image-converter; not published" \
@@ -72,11 +73,11 @@ RUN apt-get -o Acquire::Retries=3 update \
         webp \
         libavif-bin \
         imagemagick \
-        php8.3-cli \
-        php8.3-gd \
+        php8.5-cli \
+        php8.5-gd \
         php-imagick \
-        php8.3-mbstring \
-        php8.3-xml \
+        php8.5-mbstring \
+        php8.5-xml \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /usr/share/nginx/html \
@@ -86,7 +87,7 @@ RUN apt-get -o Acquire::Retries=3 update \
     && cwebp -version \
     && gif2webp -version \
     && avifenc --version \
-    && convert -version \
+    && magick -version \
     && bwrap --version \
     && prlimit --version
 

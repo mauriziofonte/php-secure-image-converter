@@ -636,7 +636,7 @@ composer ci                                                          # style, st
 
 The `backends`, `isolation`, `security`, `fuzz` and `root` groups need the conversion programs, bubblewrap with user
 namespaces, or root. The reference image in [`tests/docker/Dockerfile`](tests/docker/Dockerfile) holds every backend
-and isolation tool from the Ubuntu 24.04 packages, and its header documents how to build and run it.
+and isolation tool from the Ubuntu 26.04 packages, and its header documents how to build and run it.
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the suite on PHP 7.2 to 8.5 with the lowest and the
 highest dependencies, the isolation tests with and without user namespaces, the backend tests with every backend and

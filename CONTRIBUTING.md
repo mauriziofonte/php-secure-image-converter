@@ -79,9 +79,9 @@ Environment variables make missing prerequisites fail instead of skip:
 
 ## The reference image
 
-[`tests/docker/Dockerfile`](tests/docker/Dockerfile) builds an Ubuntu 24.04 image with PHP, GD, Imagick, every
+[`tests/docker/Dockerfile`](tests/docker/Dockerfile) builds an Ubuntu 26.04 image with PHP, GD, Imagick, every
 backend program, bubblewrap and util-linux. It is for tests only and is never published. Install the Composer
-dependencies on the host for PHP 8.3 (the PHP of the image) first, then:
+dependencies on the host for PHP 8.5 (the PHP of the image) first, then:
 
 ```bash
 docker build --network host -t sic-reference tests/docker

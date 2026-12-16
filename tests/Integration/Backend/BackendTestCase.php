@@ -50,8 +50,8 @@ abstract class BackendTestCase extends TestCase
     public const EXPECTED_LEVEL_VARIABLE = 'SIC_EXPECTED_ISOLATION_LEVEL';
 
     /**
-     * What an expected backend must at least do with the packages of Ubuntu 24.04 (tests/docker/Dockerfile and the
-     * CI job "backends"): the conversions it is shipped for.
+     * What an expected backend must at least do with the packages of Ubuntu 24.04 (the CI job "backends") and 26.04
+     * (tests/docker/Dockerfile): the conversions it is shipped for.
      */
     public const REFERENCE = [
         'vips' => [

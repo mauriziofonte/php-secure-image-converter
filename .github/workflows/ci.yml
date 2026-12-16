@@ -383,16 +383,17 @@ jobs:
         run: |
           docker image inspect sic-reference:ci --format '{{.Os}}/{{.Architecture}} {{.Size}} bytes'
           docker run --rm --platform ${{ matrix.platform }} sic-reference:ci \
-            sh -c 'uname -m && php -v && php -m && dpkg-query -W bubblewrap util-linux libvips-tools imagemagick webp libavif-bin php8.3-cli php-imagick'
+            sh -c 'uname -m && php -v && php -m && dpkg-query -W bubblewrap util-linux libvips-tools imagemagick webp libavif-bin php8.5-cli php-imagick'
 
   # The backends group in the reference image, on amd64, with every backend
   # expected at the sandbox level and as an unprivileged user. The Backends
-  # jobs above cover PHP 7.2 and 8.5 on the runner; this job covers the PHP
-  # of the image and proves that the image is complete. The Composer
+  # jobs above cover PHP 7.2 and 8.5 with the programs of Ubuntu 24.04 on the
+  # runner; this job covers the programs of Ubuntu 26.04 with the PHP of the
+  # image and proves that the image is complete. The Composer
   # dependencies are resolved on the runner for that PHP, and the checkout is
   # mounted read-only.
   backends-image:
-    name: Backends (PHP 8.3, reference image)
+    name: Backends (PHP 8.5, reference image)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -404,7 +405,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           coverage: none
           tools: composer:v2
 
@@ -446,7 +447,7 @@ jobs:
   # killed here rather than pass. The seed is fixed: a failure reproduces
   # locally with the same command, and each failing input is uploaded.
   security:
-    name: Security corpus (PHP 8.3, reference image)
+    name: Security corpus (PHP 8.5, reference image)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -458,7 +459,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           coverage: none
           tools: composer:v2
 
